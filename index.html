@@ -9,12 +9,9 @@
 </head>
 
 <body>
-
 <div class="app-container">
 
-    <!-- Sidebar -->
     <aside class="sidebar">
-
         <div class="brand">
             <div class="brand-icon">SL</div>
             <div>
@@ -25,33 +22,28 @@
 
         <nav>
             <p class="nav-title">MAIN MENU</p>
-
             <a href="#dashboard" class="nav-link active">▦ Dashboard</a>
             <a href="#inventory" class="nav-link">▤ Inventory</a>
             <a href="#expiry" class="nav-link">◷ Expiry Tracking</a>
             <a href="#fefo" class="nav-link">⇄ FEFO Management</a>
             <a href="#purchases" class="nav-link">🛒 Purchase Orders</a>
             <a href="#reports" class="nav-link">▥ Reports</a>
-
             <p class="nav-title">SYSTEM</p>
             <a href="#settings" class="nav-link">⚙ Settings</a>
         </nav>
 
         <div class="sidebar-footer">
-            <span>Prototype Version 1.0</span>
+            Prototype Version 1.1
         </div>
-
     </aside>
 
-    <!-- Main Content -->
     <main class="main-content">
 
-        <header class="topbar">
+        <header class="topbar" id="dashboard">
             <div>
                 <h2>Dashboard</h2>
                 <p>Laboratory Inventory Overview</p>
             </div>
-
             <div class="user-profile">
                 <div class="user-avatar">AD</div>
                 <div>
@@ -64,47 +56,43 @@
         <section class="welcome-banner">
             <div>
                 <h1>Welcome to Smart Lab 👋</h1>
-                <p>Monitor your laboratory inventory efficiently.</p>
+                <p>Manage your laboratory inventory efficiently.</p>
             </div>
-            <span class="system-status">● System Online</span>
+            <span class="system-status">● Prototype Online</span>
         </section>
 
-        <!-- Statistics -->
         <section class="stats-grid">
-
             <div class="stat-card">
                 <span>Total Materials</span>
-                <h2 id="totalMaterials">120</h2>
-                <small>Registered materials</small>
+                <h2 id="totalMaterials">0</h2>
+                <small>Unique registered materials</small>
             </div>
 
             <div class="stat-card warning">
                 <span>Expiring Soon</span>
-                <h2 id="expiringMaterials">08</h2>
+                <h2 id="expiringMaterials">0</h2>
                 <small>Within 30 days</small>
             </div>
 
             <div class="stat-card danger">
-                <span>Expired Materials</span>
-                <h2 id="expiredMaterials">03</h2>
+                <span>Expired Batches</span>
+                <h2 id="expiredMaterials">0</h2>
                 <small>Require attention</small>
             </div>
 
             <div class="stat-card info">
                 <span>Low Stock</span>
-                <h2 id="lowStock">05</h2>
-                <small>Minimum level reached</small>
+                <h2 id="lowStock">0</h2>
+                <small>At or below minimum level</small>
             </div>
-
         </section>
 
-        <!-- Inventory Table -->
         <section class="content-card" id="inventory">
 
             <div class="section-header">
                 <div>
-                    <h2>Recent Inventory</h2>
-                    <p>Overview of laboratory materials</p>
+                    <h2>Inventory Management</h2>
+                    <p>Manage laboratory materials and batches</p>
                 </div>
 
                 <button class="primary-btn" id="addMaterialBtn">
@@ -112,76 +100,47 @@
                 </button>
             </div>
 
+            <div class="inventory-tools">
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search by material, code or batch..."
+                    aria-label="Search inventory"
+                >
+                <span id="recordCount">0 records</span>
+            </div>
+
             <div class="table-wrapper">
                 <table>
                     <thead>
                         <tr>
                             <th>Material</th>
+                            <th>Code</th>
                             <th>Category</th>
+                            <th>Batch</th>
                             <th>Quantity</th>
                             <th>Expiry Date</th>
                             <th>Status</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
-
-                    <tbody id="inventoryTable">
-                        <tr>
-                            <td>Glucose Reagent</td>
-                            <td>Reagent</td>
-                            <td>45</td>
-                            <td>20 Jan 2027</td>
-                            <td><span class="badge success">Available</span></td>
-                        </tr>
-
-                        <tr>
-                            <td>Urea Reagent</td>
-                            <td>Reagent</td>
-                            <td>12</td>
-                            <td>25 Dec 2026</td>
-                            <td><span class="badge warning">Expiring Soon</span></td>
-                        </tr>
-
-                        <tr>
-                            <td>EDTA Tubes</td>
-                            <td>Consumable</td>
-                            <td>08</td>
-                            <td>15 Mar 2027</td>
-                            <td><span class="badge danger">Low Stock</span></td>
-                        </tr>
-                    </tbody>
+                    <tbody id="inventoryTable"></tbody>
                 </table>
             </div>
 
+            <p id="emptyMessage" class="empty-message" hidden>
+                No materials found. Add your first laboratory material.
+            </p>
         </section>
 
-        <!-- Alerts -->
         <section class="content-card" id="expiry">
-
             <div class="section-header">
                 <div>
                     <h2>Expiration Alerts</h2>
                     <p>Materials requiring attention</p>
                 </div>
             </div>
-
-            <div class="alert-item">
-                <span class="alert-dot"></span>
-                <div>
-                    <strong>Urea Reagent</strong>
-                    <p>Batch UR-2026 | Expires: 25 Dec 2026</p>
-                </div>
-                <span class="badge warning">Expiring</span>
-            </div>
-
-            <div class="alert-item">
-                <span class="alert-dot red"></span>
-                <div>
-                    <strong>Control Serum</strong>
-                    <p>Batch CS-104 | Expired</p>
-                </div>
-                <span class="badge danger">Expired</span>
-            </div>
-
+            <div id="expirationAlerts"></div>
         </section>
 
         <footer class="main-footer">
@@ -189,11 +148,96 @@
         </footer>
 
     </main>
+</div>
 
+<!-- Add / Edit Material Modal -->
+<div class="modal-overlay" id="materialModal" hidden>
+    <div class="modal-card">
+        <div class="modal-header">
+            <div>
+                <h2 id="modalTitle">Add New Material</h2>
+                <p>Enter material and batch information</p>
+            </div>
+            <button type="button" class="close-btn" id="closeModal">×</button>
+        </div>
+
+        <form id="materialForm">
+
+            <div class="form-grid">
+                <div class="form-field">
+                    <label for="materialName">Material Name *</label>
+                    <input id="materialName" required
+                        placeholder="e.g. Glucose Reagent">
+                </div>
+
+                <div class="form-field">
+                    <label for="materialCode">Material Code *</label>
+                    <input id="materialCode" required
+                        placeholder="e.g. GLU-001">
+                </div>
+
+                <div class="form-field">
+                    <label for="category">Category *</label>
+                    <select id="category" required>
+                        <option value="">Select category</option>
+                        <option value="Reagent">Reagent</option>
+                        <option value="Consumable">Consumable</option>
+                        <option value="Control">Control</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="batchNumber">Batch Number *</label>
+                    <input id="batchNumber" required
+                        placeholder="e.g. BATCH-001">
+                </div>
+
+                <div class="form-field">
+                    <label for="quantity">Quantity *</label>
+                    <input id="quantity" type="number" min="0"
+                        step="1" required placeholder="50">
+                </div>
+
+                <div class="form-field">
+                    <label for="unit">Unit *</label>
+                    <select id="unit" required>
+                        <option value="">Select unit</option>
+                        <option value="Bottles">Bottles</option>
+                        <option value="Boxes">Boxes</option>
+                        <option value="Kits">Kits</option>
+                        <option value="Pieces">Pieces</option>
+                        <option value="Packs">Packs</option>
+                        <option value="Vials">Vials</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="minStock">Minimum Stock *</label>
+                    <input id="minStock" type="number" min="0"
+                        step="1" required placeholder="10">
+                </div>
+
+                <div class="form-field">
+                    <label for="expiryDate">Expiry Date *</label>
+                    <input id="expiryDate" type="date" required>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="secondary-btn"
+                    id="cancelModal">Cancel</button>
+                <button type="submit" class="primary-btn"
+                    id="saveMaterialBtn">Save Material</button>
+            </div>
+
+            <p id="formError" class="form-error" role="alert"></p>
+        </form>
+    </div>
 </div>
 
 <script src="script.js"></script>
-
 </body>
 </html>
+
 
