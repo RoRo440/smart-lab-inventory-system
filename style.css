@@ -1293,3 +1293,50 @@ td {
     }
 }
 
+/* =====================================
+   FEFO MANAGEMENT
+===================================== */
+
+.fefo-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 15px;
+    align-items: end;
+    margin-top: 20px;
+}
+
+.fefo-form .primary-btn {
+    min-height: 44px;
+}
+
+.fefo-results {
+    margin-top: 25px;
+    padding: 18px;
+    background: #f4f8f6;
+    border-radius: 10px;
+}
+
+.fefo-results h3 {
+    margin-bottom: 15px;
+}
+
+.fefo-result-item {
+    padding: 12px;
+    margin-bottom: 8px;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+}
+
+.fefo-result-item p {
+    margin-top: 5px;
+    color: #64748b;
+}
+
+@media (max-width: 768px) {
+    .fefo-form {
+        grid-template-columns: 1fr;
+    }
+}
+
+
