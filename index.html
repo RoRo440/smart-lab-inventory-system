@@ -4,57 +4,196 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Smart Laboratory Inventory Management System">
-    <title>Smart Lab Inventory System</title>
-
+    <title>Smart Lab | Inventory Management</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <header>
-        <h1>Smart Lab Inventory</h1>
-        <p>Intelligent Laboratory Stock Management</p>
-    </header>
+<div class="app-container">
 
-    <main>
-        <section class="welcome">
-            <h2>Welcome to Smart Lab</h2>
-            <p>Manage laboratory materials, monitor expiration dates,
-               and control inventory efficiently.</p>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">SL</div>
+            <div>
+                <h2>Smart Lab</h2>
+                <span>Inventory System</span>
+            </div>
+        </div>
+
+        <nav>
+            <p class="nav-title">MAIN MENU</p>
+
+            <a href="#dashboard" class="nav-link active">▦ Dashboard</a>
+            <a href="#inventory" class="nav-link">▤ Inventory</a>
+            <a href="#expiry" class="nav-link">◷ Expiry Tracking</a>
+            <a href="#fefo" class="nav-link">⇄ FEFO Management</a>
+            <a href="#purchases" class="nav-link">🛒 Purchase Orders</a>
+            <a href="#reports" class="nav-link">▥ Reports</a>
+
+            <p class="nav-title">SYSTEM</p>
+            <a href="#settings" class="nav-link">⚙ Settings</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span>Prototype Version 1.0</span>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Dashboard</h2>
+                <p>Laboratory Inventory Overview</p>
+            </div>
+
+            <div class="user-profile">
+                <div class="user-avatar">AD</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <span>Lab Manager</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="welcome-banner">
+            <div>
+                <h1>Welcome to Smart Lab 👋</h1>
+                <p>Monitor your laboratory inventory efficiently.</p>
+            </div>
+            <span class="system-status">● System Online</span>
         </section>
 
-        <section class="dashboard">
+        <!-- Statistics -->
+        <section class="stats-grid">
 
             <div class="stat-card">
-                <h3>Total Materials</h3>
-                <p id="totalMaterials">0</p>
+                <span>Total Materials</span>
+                <h2 id="totalMaterials">120</h2>
+                <small>Registered materials</small>
             </div>
 
-            <div class="stat-card">
-                <h3>Expiring Soon</h3>
-                <p id="expiringMaterials">0</p>
+            <div class="stat-card warning">
+                <span>Expiring Soon</span>
+                <h2 id="expiringMaterials">08</h2>
+                <small>Within 30 days</small>
             </div>
 
-            <div class="stat-card">
-                <h3>Expired Materials</h3>
-                <p id="expiredMaterials">0</p>
+            <div class="stat-card danger">
+                <span>Expired Materials</span>
+                <h2 id="expiredMaterials">03</h2>
+                <small>Require attention</small>
             </div>
 
-            <div class="stat-card">
-                <h3>Low Stock</h3>
-                <p id="lowStock">0</p>
+            <div class="stat-card info">
+                <span>Low Stock</span>
+                <h2 id="lowStock">05</h2>
+                <small>Minimum level reached</small>
             </div>
 
         </section>
+
+        <!-- Inventory Table -->
+        <section class="content-card" id="inventory">
+
+            <div class="section-header">
+                <div>
+                    <h2>Recent Inventory</h2>
+                    <p>Overview of laboratory materials</p>
+                </div>
+
+                <button class="primary-btn" id="addMaterialBtn">
+                    + Add Material
+                </button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Material</th>
+                            <th>Category</th>
+                            <th>Quantity</th>
+                            <th>Expiry Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="inventoryTable">
+                        <tr>
+                            <td>Glucose Reagent</td>
+                            <td>Reagent</td>
+                            <td>45</td>
+                            <td>20 Jan 2027</td>
+                            <td><span class="badge success">Available</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>Urea Reagent</td>
+                            <td>Reagent</td>
+                            <td>12</td>
+                            <td>25 Dec 2026</td>
+                            <td><span class="badge warning">Expiring Soon</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>EDTA Tubes</td>
+                            <td>Consumable</td>
+                            <td>08</td>
+                            <td>15 Mar 2027</td>
+                            <td><span class="badge danger">Low Stock</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- Alerts -->
+        <section class="content-card" id="expiry">
+
+            <div class="section-header">
+                <div>
+                    <h2>Expiration Alerts</h2>
+                    <p>Materials requiring attention</p>
+                </div>
+            </div>
+
+            <div class="alert-item">
+                <span class="alert-dot"></span>
+                <div>
+                    <strong>Urea Reagent</strong>
+                    <p>Batch UR-2026 | Expires: 25 Dec 2026</p>
+                </div>
+                <span class="badge warning">Expiring</span>
+            </div>
+
+            <div class="alert-item">
+                <span class="alert-dot red"></span>
+                <div>
+                    <strong>Control Serum</strong>
+                    <p>Batch CS-104 | Expired</p>
+                </div>
+                <span class="badge danger">Expired</span>
+            </div>
+
+        </section>
+
+        <footer class="main-footer">
+            Smart Lab Inventory Management System © 2026
+        </footer>
+
     </main>
 
-    <footer>
-        <p>Smart Lab Inventory Management System</p>
-        <p>Prototype Version 1.0</p>
-    </footer>
+</div>
 
-    <script src="script.js"></script>
+<script src="script.js"></script>
 
 </body>
 </html>
+
