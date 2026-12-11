@@ -469,3 +469,209 @@ refreshDashboard();
 
 console.log("Smart Lab Inventory Management loaded.");
 
+/* =====================================
+   FEFO STOCK DISPENSING
+===================================== */
+
+const DISPENSING_STORAGE_KEY = "smartLabDispensingHistory";
+
+// Load dispensing history
+function loadDispensingHistory() {
+    try {
+        const saved = localStorage.getItem(DISPENSING_STORAGE_KEY);
+        const parsed = saved ? JSON.parse(saved) : [];
+        return Array.isArray(parsed) ? parsed : [];
+    } catch {
+        return [];
+    }
+}
+
+let dispensingHistory = loadDispensingHistory();
+
+// Save dispensing history
+function saveDispensingHistory() {
+    localStorage.setItem(
+        DISPENSING_STORAGE_KEY,
+        JSON.stringify(dispensingHistory)
+    );
+}
+
+// Fill FEFO material list
+function renderFefoMaterials() {
+    const select = document.getElementById("fefoMaterial");
+    const previousValue = select.value;
+
+    const uniqueMaterials = [];
+
+    materials.forEach(item => {
+        if (!uniqueMaterials.some(entry => entry.code === item.code)) {
+            uniqueMaterials.push(item);
+        }
+    });
+
+    select.innerHTML = '<option value="">Select a material</option>';
+
+    uniqueMaterials.forEach(item => {
+        const option = document.createElement("option");
+        option.value = item.code;
+        option.textContent = `${item.name} (${item.code})`;
+        select.appendChild(option);
+    });
+
+    if (uniqueMaterials.some(item => item.code === previousValue)) {
+        select.value = previousValue;
+    }
+}
+
+// Display dispensing history
+function renderDispensingHistory() {
+    const table = document.getElementById("dispensingHistoryTable");
+    const emptyMessage = document.getElementById("emptyHistoryMessage");
+
+    table.innerHTML = "";
+
+    dispensingHistory.slice().reverse().forEach(record => {
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td>${escapeHTML(record.date)}</td>
+            <td>${escapeHTML(record.name)}</td>
+            <td>${escapeHTML(record.code)}</td>
+            <td>${escapeHTML(record.batch)}</td>
+            <td>${Number(record.quantity)} ${escapeHTML(record.unit)}</td>
+        `;
+
+        table.appendChild(row);
+    });
+
+    emptyMessage.hidden = dispensingHistory.length !== 0;
+}
+
+// Show FEFO dispensing results
+function showFefoResults(allocations) {
+    const results = document.getElementById("fefoResults");
+    const details = document.getElementById("fefoResultDetails");
+
+    details.innerHTML = allocations.map(item => `
+        <div class="fefo-result-item">
+            <strong>${escapeHTML(item.name)}</strong>
+            <p>
+                Batch: ${escapeHTML(item.batch)}
+                | Quantity dispensed: ${Number(item.quantity)}
+                ${escapeHTML(item.unit)}
+            </p>
+        </div>
+    `).join("");
+
+    results.hidden = false;
+}
+
+// Dispense stock using FEFO
+document.getElementById("dispenseBtn")
+    .addEventListener("click", function () {
+
+        const materialCode =
+            document.getElementById("fefoMaterial").value;
+
+        const requestedQuantity =
+            Number(document.getElementById("fefoQuantity").value);
+
+        const message = document.getElementById("fefoMessage");
+        const results = document.getElementById("fefoResults");
+
+        message.textContent = "";
+        results.hidden = true;
+
+        // Validate input
+        if (!materialCode) {
+            message.textContent = "Please select a material.";
+            return;
+        }
+
+        if (!Number.isInteger(requestedQuantity) ||
+            requestedQuantity <= 0) {
+            message.textContent =
+                "Enter a valid positive whole number.";
+            return;
+        }
+
+        // Get available, non-expired batches
+        const availableBatches = materials
+            .filter(item =>
+                item.code === materialCode &&
+                Number(item.quantity) > 0 &&
+                daysUntilExpiry(item.expiry) >= 0
+            )
+            .sort((a, b) =>
+                a.expiry.localeCompare(b.expiry)
+            );
+
+        // Check total available quantity before dispensing
+        const totalAvailable = availableBatches.reduce(
+            (total, item) => total + Number(item.quantity),
+            0
+        );
+
+        if (totalAvailable < requestedQuantity) {
+            message.textContent =
+                `Insufficient stock. Available: ${totalAvailable}. Requested: ${requestedQuantity}.`;
+            return;
+        }
+
+        // Distribute dispensing quantity using FEFO
+        let remainingQuantity = requestedQuantity;
+        const allocations = [];
+
+        for (const batch of availableBatches) {
+            if (remainingQuantity === 0) break;
+
+            const batchQuantity = Number(batch.quantity);
+            const dispensedQuantity = Math.min(
+                batchQuantity,
+                remainingQuantity
+            );
+
+            batch.quantity -= dispensedQuantity;
+            remainingQuantity -= dispensedQuantity;
+
+            allocations.push({
+                name: batch.name,
+                code: batch.code,
+                batch: batch.batch,
+                quantity: dispensedQuantity,
+                unit: batch.unit
+            });
+        }
+
+        // Save inventory changes
+        saveMaterials();
+
+        // Record each batch allocation
+        const operationDate = new Date().toLocaleString();
+
+        allocations.forEach(item => {
+            dispensingHistory.push({
+                ...item,
+                date: operationDate
+            });
+        });
+
+        saveDispensingHistory();
+
+        // Refresh the interface
+        refreshDashboard();
+        renderFefoMaterials();
+        renderDispensingHistory();
+        showFefoResults(allocations);
+
+        document.getElementById("fefoQuantity").value = "";
+
+        message.textContent =
+            `Successfully dispensed ${requestedQuantity} units using FEFO.`;
+    });
+
+// Initial FEFO rendering
+renderFefoMaterials();
+renderDispensingHistory();
+
+
