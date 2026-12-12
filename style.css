@@ -1339,4 +1339,32 @@ td {
     }
 }
 
+/* =====================================
+   PURCHASE ORDERS
+===================================== */
+
+#purchases .fefo-form {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+#purchases .fefo-form .primary-btn {
+    grid-column: 1 / -1;
+    justify-self: start;
+}
+
+#purchases table {
+    margin-top: 25px;
+}
+
+@media (max-width: 768px) {
+    #purchases .fefo-form {
+        grid-template-columns: 1fr;
+    }
+
+    #purchases .fefo-form .primary-btn {
+        grid-column: auto;
+        width: 100%;
+    }
+}
+
 
