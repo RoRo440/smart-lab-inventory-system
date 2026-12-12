@@ -143,6 +143,77 @@
             <div id="expirationAlerts"></div>
         </section>
 
+<!-- Purchase Orders Section -->
+<section class="content-card" id="purchases">
+
+    <div class="section-header">
+        <div>
+            <h2>Purchase Orders</h2>
+            <p>Create and manage laboratory purchase requests</p>
+        </div>
+        <span class="system-status">● Purchase Management</span>
+    </div>
+
+    <div class="fefo-form">
+
+        <div class="form-field">
+            <label for="purchaseMaterial">Select Material</label>
+            <select id="purchaseMaterial" required>
+                <option value="">Select a material</option>
+            </select>
+        </div>
+
+        <div class="form-field">
+            <label for="purchaseQuantity">Requested Quantity</label>
+            <input
+                type="number"
+                id="purchaseQuantity"
+                min="1"
+                step="1"
+                placeholder="Enter quantity"
+                required
+            >
+        </div>
+
+        <div class="form-field">
+            <label for="purchaseSupplier">Supplier Name</label>
+            <input
+                type="text"
+                id="purchaseSupplier"
+                placeholder="Enter supplier name"
+            >
+        </div>
+
+        <button class="primary-btn" id="createPurchaseBtn" type="button">
+            Create Purchase Draft
+        </button>
+
+    </div>
+
+    <p id="purchaseMessage" class="form-error" role="alert"></p>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Material</th>
+                    <th>Code</th>
+                    <th>Quantity</th>
+                    <th>Supplier</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="purchaseOrdersTable"></tbody>
+        </table>
+    </div>
+
+    <p id="emptyPurchaseMessage" class="empty-message">
+        No purchase requests created yet.
+    </p>
+
+</section>
+
         <!-- FEFO Management Section -->
         <section class="content-card" id="fefo">
 
