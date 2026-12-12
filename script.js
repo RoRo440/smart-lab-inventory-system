@@ -940,6 +940,116 @@ renderReports();
 
 console.log("Inventory Reports loaded.");
 
+/* =====================================
+   SYSTEM SETTINGS
+===================================== */
+
+const SETTINGS_STORAGE_KEY = "smartLabSettings";
+
+// Default settings
+const defaultSettings = {
+    labName: "Smart Lab",
+    managerName: ""
+};
+
+// Load saved settings
+function loadSettings() {
+    try {
+        const saved = localStorage.getItem(SETTINGS_STORAGE_KEY);
+
+        if (saved) {
+            const parsed = JSON.parse(saved);
+
+            return {
+                labName: typeof parsed.labName === "string"
+                    ? parsed.labName
+                    : defaultSettings.labName,
+
+                managerName: typeof parsed.managerName === "string"
+                    ? parsed.managerName
+                    : defaultSettings.managerName
+            };
+        }
+    } catch (error) {
+        console.error("Unable to load settings:", error);
+    }
+
+    return { ...defaultSettings };
+}
+
+let systemSettings = loadSettings();
+
+// Save settings
+function saveSettings() {
+    localStorage.setItem(
+        SETTINGS_STORAGE_KEY,
+        JSON.stringify(systemSettings)
+    );
+}
+
+// Display saved settings in the form
+function renderSettings() {
+    document.getElementById("settingLabName").value =
+        systemSettings.labName;
+
+    document.getElementById("settingManagerName").value =
+        systemSettings.managerName;
+}
+
+// Update dashboard welcome message
+function updateWelcomeMessage() {
+    const welcome = document.querySelector(".welcome-banner");
+
+    if (!welcome) return;
+
+    const heading = welcome.querySelector("h1");
+
+    if (heading) {
+        heading.textContent =
+            `Welcome to ${systemSettings.labName}`;
+    }
+}
+
+// Save settings when the form is submitted
+document.getElementById("settingsForm")
+    .addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        const labName =
+            document.getElementById("settingLabName").value.trim();
+
+        const managerName =
+            document.getElementById("settingManagerName").value.trim();
+
+        const message =
+            document.getElementById("settingsMessage");
+
+        if (!labName || !managerName) {
+            message.textContent =
+                "Please complete all settings fields.";
+            return;
+        }
+
+        systemSettings = {
+            labName: labName,
+            managerName: managerName
+        };
+
+        saveSettings();
+        updateWelcomeMessage();
+
+        message.textContent =
+            "Settings saved successfully.";
+    });
+
+// Initial settings rendering
+renderSettings();
+updateWelcomeMessage();
+
+console.log("System Settings loaded.");
+
+
 
 
 
