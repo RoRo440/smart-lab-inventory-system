@@ -674,4 +674,155 @@ document.getElementById("dispenseBtn")
 renderFefoMaterials();
 renderDispensingHistory();
 
+/* =====================================
+   PURCHASE ORDERS MANAGEMENT
+===================================== */
+
+const PURCHASE_STORAGE_KEY = "smartLabPurchaseOrders";
+
+// Load saved purchase orders
+function loadPurchaseOrders() {
+    try {
+        const saved = localStorage.getItem(PURCHASE_STORAGE_KEY);
+        const parsed = saved ? JSON.parse(saved) : [];
+        return Array.isArray(parsed) ? parsed : [];
+    } catch {
+        return [];
+    }
+}
+
+let purchaseOrders = loadPurchaseOrders();
+
+// Save purchase orders
+function savePurchaseOrders() {
+    localStorage.setItem(
+        PURCHASE_STORAGE_KEY,
+        JSON.stringify(purchaseOrders)
+    );
+}
+
+// Fill purchase material dropdown
+function renderPurchaseMaterials() {
+    const select = document.getElementById("purchaseMaterial");
+    const previousValue = select.value;
+
+    const uniqueMaterials = [];
+
+    materials.forEach(item => {
+        if (!uniqueMaterials.some(entry => entry.code === item.code)) {
+            uniqueMaterials.push(item);
+        }
+    });
+
+    select.innerHTML =
+        '<option value="">Select a material</option>';
+
+    uniqueMaterials.forEach(item => {
+        const option = document.createElement("option");
+        option.value = item.code;
+        option.textContent = `${item.name} (${item.code})`;
+        select.appendChild(option);
+    });
+
+    if (uniqueMaterials.some(item => item.code === previousValue)) {
+        select.value = previousValue;
+    }
+}
+
+// Display purchase orders
+function renderPurchaseOrders() {
+    const table = document.getElementById("purchaseOrdersTable");
+    const emptyMessage =
+        document.getElementById("emptyPurchaseMessage");
+
+    table.innerHTML = "";
+
+    purchaseOrders.slice().reverse().forEach(order => {
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td>${escapeHTML(order.date)}</td>
+            <td>${escapeHTML(order.name)}</td>
+            <td>${escapeHTML(order.code)}</td>
+            <td>${Number(order.quantity)} ${escapeHTML(order.unit)}</td>
+            <td>${escapeHTML(order.supplier)}</td>
+            <td>
+                <span class="badge warning">
+                    ${escapeHTML(order.status)}
+                </span>
+            </td>
+        `;
+
+        table.appendChild(row);
+    });
+
+    emptyMessage.hidden = purchaseOrders.length !== 0;
+}
+
+// Create a purchase draft
+document.getElementById("createPurchaseBtn")
+    .addEventListener("click", function () {
+
+        const code =
+            document.getElementById("purchaseMaterial").value;
+
+        const quantity =
+            Number(document.getElementById("purchaseQuantity").value);
+
+        const supplier =
+            document.getElementById("purchaseSupplier").value.trim();
+
+        const message =
+            document.getElementById("purchaseMessage");
+
+        message.textContent = "";
+
+        if (!code) {
+            message.textContent = "Please select a material.";
+            return;
+        }
+
+        if (!Number.isInteger(quantity) || quantity <= 0) {
+            message.textContent =
+                "Enter a valid positive whole number.";
+            return;
+        }
+
+        const material = materials.find(item => item.code === code);
+
+        if (!material) {
+            message.textContent = "Material not found.";
+            return;
+        }
+
+        const order = {
+            id: "PO-" + Date.now(),
+            date: new Date().toLocaleString(),
+            name: material.name,
+            code: material.code,
+            quantity: quantity,
+            unit: material.unit,
+            supplier: supplier || "Not specified",
+            status: "Draft"
+        };
+
+        purchaseOrders.push(order);
+
+        savePurchaseOrders();
+        renderPurchaseOrders();
+
+        document.getElementById("purchaseQuantity").value = "";
+        document.getElementById("purchaseSupplier").value = "";
+
+        message.textContent =
+            "Purchase draft created successfully.";
+    });
+
+// Initial purchase orders rendering
+renderPurchaseMaterials();
+renderPurchaseOrders();
+
+console.log("Purchase Orders Management loaded.");
+
+
 
