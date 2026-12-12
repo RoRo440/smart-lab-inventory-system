@@ -824,5 +824,122 @@ renderPurchaseOrders();
 
 console.log("Purchase Orders Management loaded.");
 
+/* =====================================
+   INVENTORY REPORTS
+===================================== */
+
+// Generate inventory reports
+function renderReports() {
+
+    const totalBatches = materials.length;
+
+    // Calculate usable stock
+    const availableQuantity = materials.reduce((total, item) => {
+        return daysUntilExpiry(item.expiry) >= 0
+            ? total + Number(item.quantity)
+            : total;
+    }, 0);
+
+    // Count expired batches
+    const expiredBatches = materials.filter(item =>
+        daysUntilExpiry(item.expiry) < 0
+    ).length;
+
+    // Count batches expiring within 30 days
+    const expiringBatches = materials.filter(item => {
+        const days = daysUntilExpiry(item.expiry);
+        return days >= 0 && days <= 30;
+    }).length;
+
+    // Get unique material codes
+    const uniqueCodes = [...new Set(
+        materials.map(item => item.code)
+    )];
+
+    // Count materials with low stock
+    const lowStockMaterials = uniqueCodes.filter(code => {
+        const stock = getMaterialStock(code);
+        return stock.usableQuantity <= stock.minimum;
+    }).length;
+
+    // Update report statistics
+    document.getElementById("reportTotalBatches").textContent =
+        totalBatches;
+
+    document.getElementById("reportAvailableQuantity").textContent =
+        availableQuantity;
+
+    document.getElementById("reportExpired").textContent =
+        expiredBatches;
+
+    document.getElementById("reportExpiring").textContent =
+        expiringBatches;
+
+    document.getElementById("reportLowStock").textContent =
+        lowStockMaterials;
+
+    document.getElementById("reportDispensing").textContent =
+        dispensingHistory.length;
+
+    document.getElementById("reportPendingPurchases").textContent =
+        purchaseOrders.filter(order =>
+            order.status === "Draft"
+        ).length;
+
+    // Display material status details
+    const table = document.getElementById("reportDetailsTable");
+    const emptyMessage = document.getElementById("emptyReportMessage");
+
+    table.innerHTML = "";
+
+    uniqueCodes.forEach(code => {
+
+        const item = materials.find(material =>
+            material.code === code
+        );
+
+        const stock = getMaterialStock(code);
+
+        let status = "Healthy";
+        let statusClass = "success";
+
+        if (stock.usableQuantity <= 0) {
+            status = "Out of Stock";
+            statusClass = "danger";
+        } else if (stock.usableQuantity <= stock.minimum) {
+            status = "Low Stock";
+            statusClass = "warning";
+        }
+
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td>${escapeHTML(item.name)}</td>
+            <td>${escapeHTML(code)}</td>
+            <td>${stock.usableQuantity}</td>
+            <td>${stock.minimum}</td>
+            <td>
+                <span class="badge ${statusClass}">
+                    ${status}
+                </span>
+            </td>
+        `;
+
+        table.appendChild(row);
+    });
+
+    emptyMessage.hidden = uniqueCodes.length !== 0;
+}
+
+// Refresh reports when requested
+document.getElementById("refreshReportsBtn")
+    .addEventListener("click", renderReports);
+
+// Initial reports rendering
+renderReports();
+
+console.log("Inventory Reports loaded.");
+
+
 
 
