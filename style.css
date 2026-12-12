@@ -1367,4 +1367,29 @@ td {
     }
 }
 
+/* =====================================
+   INVENTORY REPORTS
+===================================== */
+
+#reports .stats-grid {
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+#reports .stat-card p {
+    font-size: 25px;
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+#reports .table-wrapper {
+    margin-top: 20px;
+}
+
+#reports .section-header + .table-wrapper {
+    margin-top: 15px;
+}
+
+
+
 
