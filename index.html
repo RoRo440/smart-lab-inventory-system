@@ -372,6 +372,62 @@
 
         </section>
 
+<!-- System Settings Section -->
+<section class="content-card" id="settings">
+
+    <div class="section-header">
+        <div>
+            <h2>System Settings</h2>
+            <p>Manage general laboratory information</p>
+        </div>
+        <span class="system-status">● Settings</span>
+    </div>
+
+    <form id="settingsForm">
+
+        <div class="settings-grid">
+
+            <div class="form-field">
+                <label for="settingLabName">Laboratory Name</label>
+                <input
+                    type="text"
+                    id="settingLabName"
+                    placeholder="Enter laboratory name"
+                    required
+                >
+            </div>
+
+            <div class="form-field">
+                <label for="settingManagerName">Manager Name</label>
+                <input
+                    type="text"
+                    id="settingManagerName"
+                    placeholder="Enter manager name"
+                    required
+                >
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+            <button class="primary-btn" type="submit">
+                Save Settings
+            </button>
+        </div>
+
+        <p id="settingsMessage" class="form-error" role="status"></p>
+
+    </form>
+
+    <div class="settings-information">
+        <h3>System Information</h3>
+        <p><strong>System:</strong> Smart Lab Inventory Management</p>
+        <p><strong>Version:</strong> 1.1 Prototype</p>
+        <p><strong>Storage:</strong> Browser Local Storage</p>
+    </div>
+
+</section>
+
         <footer class="main-footer">
             Smart Lab Inventory Management System © 2026
         </footer>
