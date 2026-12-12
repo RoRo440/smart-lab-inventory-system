@@ -214,6 +214,86 @@
 
 </section>
 
+<!-- Reports Section -->
+<section class="content-card" id="reports">
+
+    <div class="section-header">
+        <div>
+            <h2>Inventory Reports</h2>
+            <p>Overview of laboratory inventory performance</p>
+        </div>
+        <button class="primary-btn" id="refreshReportsBtn" type="button">
+            Refresh Reports
+        </button>
+    </div>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <h3>Total Batches</h3>
+            <p id="reportTotalBatches">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Available Quantity</h3>
+            <p id="reportAvailableQuantity">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Expired Batches</h3>
+            <p id="reportExpired">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Expiring Soon</h3>
+            <p id="reportExpiring">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Low Stock Materials</h3>
+            <p id="reportLowStock">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Dispensing Operations</h3>
+            <p id="reportDispensing">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Pending Purchase Orders</h3>
+            <p id="reportPendingPurchases">0</p>
+        </div>
+
+    </div>
+
+    <div class="section-header">
+        <div>
+            <h2>Inventory Status Details</h2>
+            <p>Summary of materials requiring attention</p>
+        </div>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Material</th>
+                    <th>Code</th>
+                    <th>Usable Stock</th>
+                    <th>Minimum Stock</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="reportDetailsTable"></tbody>
+        </table>
+    </div>
+
+    <p id="emptyReportMessage" class="empty-message">
+        No inventory data available.
+    </p>
+
+</section>
+
         <!-- FEFO Management Section -->
         <section class="content-card" id="fefo">
 
